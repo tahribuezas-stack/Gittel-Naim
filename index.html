@@ -36,6 +36,96 @@
     }
     .font-serif-editorial { font-family: 'Cormorant Garamond', serif; }
 
+    /* Smooth Screen & Modal Animations */
+    @keyframes screenFadeIn {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .anim-screen {
+      animation: screenFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes modalBackdropIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .anim-backdrop {
+      animation: modalBackdropIn 0.25s ease-out both;
+    }
+
+    @keyframes modalPopIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .anim-modal {
+      animation: modalPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-card {
+      opacity: 0;
+      animation: cardRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .anim-shake {
+      animation: shakeX 0.38s ease-in-out;
+    }
+
+    @keyframes dotPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .anim-dot-pop {
+      animation: dotPop 0.22s ease-out;
+    }
+
+    /* 3D Envelope opening */
+    .envelope-wrap { perspective: 900px; }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(175deg);
+    }
+    .envelope-seal {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .envelope-open .envelope-seal {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+
+    /* Ribbon pull animation */
+    .ribbon-pulling {
+      transform: translateY(110px) scaleY(1.15) !important;
+      opacity: 0 !important;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease !important;
+    }
+
+    /* Gold shimmer on Day 24 */
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .pat-gold {
+      background: linear-gradient(135deg, #F3D999 0%, #D4AF37 35%, #FFF2C2 50%, #D4AF37 65%, #B88A28 100%);
+      background-size: 200% 200%;
+      animation: goldShimmer 4s ease-in-out infinite;
+      color: #4A151B;
+    }
+
     /* Gift-wrap patterns for December Bento */
     .pat-pink { background-color: #FBE4E8; color: #8A152C; }
     .pat-red { background-color: #C81E3A; color: #FFF5F7; }
@@ -57,10 +147,6 @@
       background-size: 16px 16px;
       color: #5A1021;
     }
-    .pat-gold {
-      background: linear-gradient(135deg, #F3D999 0%, #D4AF37 50%, #B88A28 100%);
-      color: #4A151B;
-    }
 
     /* Scalloped header */
     .scallop-bottom {
@@ -78,28 +164,35 @@
 
     /* Snowflakes */
     .snowflake {
-      position: fixed; top: -10px; color: rgba(255,255,255,0.75);
+      position: fixed; top: -15px; color: rgba(255,255,255,0.75);
       pointer-events: none; z-index: 40; animation: fall linear infinite;
+      will-change: transform;
     }
     @keyframes fall {
-      to { transform: translateY(105vh) rotate(360deg); }
+      to { transform: translateY(106vh) rotate(360deg); }
     }
 
     /* Vinyl spin */
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .vinyl-spin { animation: spinSlow 6s linear infinite; }
+    .vinyl-spin { animation: spinSlow 6s linear infinite; will-change: transform; }
 
     /* Candle flicker */
     @keyframes flicker {
       0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
-      50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      50% { transform: scale(1.1) rotate(2deg); opacity: 1; }
     }
-    .flame { animation: flicker 1.6s ease-in-out infinite; transform-origin: bottom center; }
+    .flame { animation: flicker 1.5s ease-in-out infinite; transform-origin: bottom center; }
+
+    /* Scratch reveal */
+    .scratch-prize-reveal {
+      animation: modalPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 
     /* Confetti */
     .confetti-piece {
       position: fixed; width: 8px; height: 12px; z-index: 100;
       pointer-events: none; animation: confettiFall 2.2s ease-out forwards;
+      will-change: transform, opacity;
     }
     @keyframes confettiFall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
@@ -110,31 +203,31 @@
 <body>
 
   <!-- 1. PIN SCREEN -->
-  <section id="screen-pin" class="min-h-dvh flex flex-col items-center justify-center p-6 bg-[#FAF6F0]">
+  <section id="screen-pin" class="anim-screen min-h-dvh flex flex-col items-center justify-center p-6 bg-[#FAF6F0]">
     <div class="w-full max-w-xs text-center">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#5A1021] text-[#D4AF37] flex items-center justify-center font-serif-editorial text-2xl font-bold shadow-lg border border-[#D4AF37]/50">365</div>
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#5A1021] text-[#D4AF37] flex items-center justify-center font-serif-editorial text-2xl font-bold shadow-lg border-2 border-[#D4AF37]/70">365</div>
       <h1 class="font-serif-editorial text-3xl font-semibold text-[#1C1917]">Nuestro Año</h1>
       <p class="text-xs uppercase tracking-[0.2em] text-[#8C7A6B] mt-1 mb-6">Introduce nuestra fecha</p>
       <div id="pin-dots" class="flex justify-center gap-3 mb-6">
-        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all"></span>
-        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all"></span>
-        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all"></span>
-        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all duration-200"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all duration-200"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all duration-200"></span>
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-[#5A1021] transition-all duration-200"></span>
       </div>
-      <p id="pin-error" class="text-xs text-[#B81D38] h-4 mb-3 opacity-0 transition-opacity">Código incorrecto, Pecas ❤️</p>
+      <p id="pin-error" class="text-xs text-[#B81D38] h-4 mb-3 opacity-0 transition-opacity duration-200">Código incorrecto, Pecas ❤️</p>
       <div class="grid grid-cols-3 gap-3">
-        <button onclick="pressPin('1')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">1</button>
-        <button onclick="pressPin('2')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">2</button>
-        <button onclick="pressPin('3')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">3</button>
-        <button onclick="pressPin('4')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">4</button>
-        <button onclick="pressPin('5')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">5</button>
-        <button onclick="pressPin('6')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">6</button>
-        <button onclick="pressPin('7')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">7</button>
-        <button onclick="pressPin('8')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">8</button>
-        <button onclick="pressPin('9')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">9</button>
+        <button onclick="pressPin('1')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">1</button>
+        <button onclick="pressPin('2')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">2</button>
+        <button onclick="pressPin('3')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">3</button>
+        <button onclick="pressPin('4')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">4</button>
+        <button onclick="pressPin('5')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">5</button>
+        <button onclick="pressPin('6')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">6</button>
+        <button onclick="pressPin('7')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">7</button>
+        <button onclick="pressPin('8')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">8</button>
+        <button onclick="pressPin('9')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">9</button>
         <div></div>
-        <button onclick="pressPin('0')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-95 transition">0</button>
-        <button onclick="delPin()" class="h-14 rounded-2xl bg-[#F3ECE2] text-base font-semibold active:scale-95 transition">⌫</button>
+        <button onclick="pressPin('0')" class="h-14 rounded-2xl bg-white shadow-sm border border-[#E7DFD5] text-xl font-semibold active:scale-90 transition-transform duration-150">0</button>
+        <button onclick="delPin()" class="h-14 rounded-2xl bg-[#F3ECE2] text-base font-semibold active:scale-90 transition-transform duration-150">⌫</button>
       </div>
     </div>
   </section>
@@ -145,9 +238,9 @@
       <p class="text-xs uppercase tracking-[0.25em] text-[#E6C98F] mb-2">Un regalo para ti</p>
       <h2 class="font-serif-editorial text-4xl font-semibold mb-1">Para Gittel</h2>
       <p class="text-sm text-[#F3D9DE]/80 mb-8 italic font-serif-editorial">De parte de tu Rulitos</p>
-      <div onclick="openEnvelope()" class="relative mx-auto w-72 h-48 bg-[#FAF6F0] rounded-2xl shadow-2xl cursor-pointer flex items-center justify-center border border-[#D4AF37]/40 active:scale-95 transition">
-        <div class="absolute inset-x-0 top-0 h-24 bg-[#F2E9DC] rounded-t-2xl" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
-        <div class="relative z-10 w-16 h-16 rounded-full bg-[#8A152C] border-2 border-[#D4AF37] shadow-lg flex items-center justify-center text-[#F3D999] font-serif-editorial text-xl font-bold">
+      <div id="envelope-box" onclick="openEnvelope()" class="envelope-wrap relative mx-auto w-72 h-48 bg-[#FAF6F0] rounded-2xl shadow-2xl cursor-pointer flex items-center justify-center border border-[#D4AF37]/40 active:scale-95 transition-transform duration-200">
+        <div class="envelope-flap absolute inset-x-0 top-0 h-28 bg-[#F2E9DC] rounded-t-2xl shadow-sm" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+        <div class="envelope-seal relative z-10 w-16 h-16 rounded-full bg-[#8A152C] border-2 border-[#D4AF37] shadow-lg flex items-center justify-center text-[#F3D999] font-serif-editorial text-xl font-bold">
           365
         </div>
       </div>
@@ -172,9 +265,9 @@
     <div id="snow-container"></div>
     <header class="scallop-bottom pt-6 pb-5 px-4 text-center text-[#8A152C]">
       <div class="max-w-md mx-auto flex items-center justify-between mb-2">
-        <button onclick="showScreen('screen-hub')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FBE4E8] text-[#8A152C]">← 12 Meses</button>
+        <button onclick="showScreen('screen-hub')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FBE4E8] text-[#8A152C] active:scale-95 transition">← 12 Meses</button>
         <span class="text-[11px] font-semibold uppercase tracking-widest text-[#B81D38]">Capítulo 01</span>
-        <button onclick="openAlbum()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#8A152C] text-white">Álbum (<span id="album-count">0</span>/24)</button>
+        <button onclick="openAlbum()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#8A152C] text-white active:scale-95 transition">Álbum (<span id="album-count">0</span>/24)</button>
       </div>
       <h2 class="font-serif-editorial text-3xl font-bold text-[#8A152C]">Hasta el 24</h2>
       <p class="text-xs text-[#A41630]/80 mt-0.5">Para Gittel · De parte de Naim</p>
@@ -188,10 +281,10 @@
   </section>
 
   <!-- RIBBON PULL OVERLAY -->
-  <div id="ribbon-modal" class="hidden fixed inset-0 z-50 bg-[#5A1021]/95 flex flex-col items-center justify-center p-6 text-center text-[#FAF6F0]">
+  <div id="ribbon-modal" class="hidden anim-backdrop fixed inset-0 z-50 bg-[#5A1021]/95 flex flex-col items-center justify-center p-6 text-center text-[#FAF6F0]">
     <p class="text-xs uppercase tracking-[0.25em] text-[#E6C98F] mb-2" id="ribbon-day-label">Día 1</p>
     <h3 class="font-serif-editorial text-3xl mb-8">Tira del lazo para abrir</h3>
-    <div id="ribbon-handle" onclick="pullRibbon()" class="w-20 h-44 rounded-full bg-gradient-to-b from-[#D4AF37] to-[#B88A28] shadow-2xl flex flex-col items-center justify-end pb-5 cursor-pointer active:translate-y-6 transition-transform border-2 border-[#FFF3C4]">
+    <div id="ribbon-handle" onclick="pullRibbon()" class="w-20 h-44 rounded-full bg-gradient-to-b from-[#D4AF37] to-[#B88A28] shadow-2xl flex flex-col items-center justify-end pb-5 cursor-pointer active:translate-y-8 transition-all duration-300 border-2 border-[#FFF3C4]">
       <span class="text-2xl">🎀</span>
       <span class="text-[10px] font-bold uppercase tracking-widest text-[#4A151B] mt-2">Abrir</span>
     </div>
@@ -199,25 +292,25 @@
   </div>
 
   <!-- DOOR CONTENT MODAL -->
-  <div id="door-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-sm bg-[#FAF6F0] text-[#1C1917] rounded-3xl overflow-hidden shadow-2xl relative my-auto">
+  <div id="door-modal" class="hidden anim-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="door-modal-card" class="anim-modal w-full max-w-sm bg-[#FAF6F0] text-[#1C1917] rounded-3xl overflow-hidden shadow-2xl relative my-auto">
       <div class="flex items-center justify-between px-5 pt-4 pb-2">
         <span id="modal-day-badge" class="text-[11px] font-bold uppercase tracking-widest text-[#8A152C]">Día 1</span>
-        <button onclick="closeDoorModal()" class="w-8 h-8 rounded-full bg-[#EFE7DC] flex items-center justify-center text-sm font-bold">✕</button>
+        <button onclick="closeDoorModal()" class="w-8 h-8 rounded-full bg-[#EFE7DC] flex items-center justify-center text-sm font-bold active:scale-90 transition">✕</button>
       </div>
       <div id="capture-area" class="px-5 pb-5 bg-[#FAF6F0]">
         <div id="modal-body"></div>
       </div>
       <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-[#E7DFD5]">
-        <button id="like-btn" onclick="toggleLike()" class="flex-1 py-2.5 rounded-xl bg-[#FBE4E8] text-[#8A152C] text-xs font-semibold">🤍 Me encanta</button>
-        <button onclick="saveCardPNG()" class="flex-1 py-2.5 rounded-xl bg-[#5A1021] text-[#FAF6F0] text-xs font-semibold">Guardar recuerdo</button>
+        <button id="like-btn" onclick="toggleLike()" class="flex-1 py-2.5 rounded-xl bg-[#FBE4E8] text-[#8A152C] text-xs font-semibold active:scale-95 transition">🤍 Me encanta</button>
+        <button onclick="saveCardPNG()" class="flex-1 py-2.5 rounded-xl bg-[#5A1021] text-[#FAF6F0] text-xs font-semibold active:scale-95 transition">Guardar recuerdo</button>
       </div>
     </div>
   </div>
 
   <!-- STICKER ALBUM MODAL -->
-  <div id="album-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#FAF6F0] text-[#1C1917] rounded-3xl p-5 shadow-2xl">
+  <div id="album-modal" class="hidden anim-backdrop fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="anim-modal w-full max-w-sm bg-[#FAF6F0] text-[#1C1917] rounded-3xl p-5 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <h3 class="font-serif-editorial text-2xl font-bold text-[#5A1021]">Álbum de Pegatinas</h3>
         <button onclick="document.getElementById('album-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-[#EFE7DC]">✕</button>
@@ -227,8 +320,8 @@
   </div>
 
   <!-- HIDDEN ADMIN PANEL (Tap "Nuestro Año" 5 times) -->
-  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white text-[#1C1917] rounded-3xl p-5 shadow-2xl">
+  <div id="admin-modal" class="hidden anim-backdrop fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="anim-modal w-full max-w-sm bg-white text-[#1C1917] rounded-3xl p-5 shadow-2xl">
       <div class="flex justify-between items-center mb-3">
         <h3 class="font-bold text-base">Panel secreto de Naim</h3>
         <button onclick="document.getElementById('admin-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-gray-100">✕</button>
@@ -248,6 +341,7 @@
     let currentDay = null;
     let adminUnlock = false;
     let tapCount = 0, tapTimer = null;
+    let envelopeOpening = false;
 
     const DOORS = [{"day": 1, "type": "polaroid", "title": "Bienvenida a Nuestro Año", "subtitle": "1 de Diciembre", "photo": "media/dia1.jpg", "caption": "De alumna de mi madre a ser mi persona favorita. Aquí empieza el primero de nuestros 12 capítulos, Pecas.", "sticker": "✨", "pattern": "pink", "span": "col-span-2"}, {"day": 2, "type": "scratch", "title": "Vale por un Masaje", "subtitle": "Rasca para descubrir", "prize": "💆‍♀️ Masaje de 30 minutos sin quejas", "note": "Canjeable cuando tú quieras, Pecas.", "sticker": "💆‍♀️", "pattern": "red", "span": ""}, {"day": 3, "type": "vinyl", "title": "Cupido", "artist": "Arzur", "url": "https://open.spotify.com/search/Cupido%20Arzur", "note": "Para empezar diciembre con buen ritmo.", "sticker": "💿", "pattern": "pink", "span": ""}, {"day": 4, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Admiro muchísimo tu carácter y la fuerza que tienes para seguir adelante a pesar de todas las adversidades.", "sticker": "💌", "pattern": "vichy", "span": ""}, {"day": 5, "type": "polaroid", "title": "Nuestros días en Grecia", "subtitle": "5 de Diciembre", "photo": "media/dia5.jpg", "caption": "Vivir en Grecia contigo fue de las mejores etapas. Qué suerte coincidir en la vida.", "sticker": "🇬🇷", "pattern": "pink", "span": ""}, {"day": 6, "type": "candle", "title": "Mi deseo del día 6", "text": "Poder comprometernos y empezar a construir bienes y una vida juntos.", "note": "Un guiño a nuestro 06/01/2025.", "sticker": "🕯️", "pattern": "pink", "span": ""}, {"day": 7, "type": "puzzle", "title": "Monta el recuerdo", "photo": "media/dia7.jpg", "secret": "¡Lo conseguiste! Contigo hasta un paseo normal se convierte en mi plan favorito.", "sticker": "🧩", "pattern": "dots", "span": ""}, {"day": 8, "type": "scratch", "title": "Vale de Peli", "subtitle": "Rasca para descubrir", "prize": "🎬 Noche de peli (tú eliges todo)", "note": "Sin rechistar, con mantita y algo rico.", "sticker": "🍿", "pattern": "pink", "span": ""}, {"day": 9, "type": "polaroid", "title": "Sufriendo en el banco", "subtitle": "9 de Diciembre", "photo": "media/dia9.jpg", "caption": "Mi cara de sufrimiento máximo entrenando mientras tú te partes de risa sacando la foto (casi tanto como el día que nos persiguieron 20 perros).", "sticker": "🏋️", "pattern": "pink", "span": ""}, {"day": 10, "type": "vinyl", "title": "Pretextos", "artist": "Maluma & Cosculluela", "url": "https://open.spotify.com/search/Pretextos%20Maluma%20Cosculluela", "note": "Sube el volumen y dale al play.", "sticker": "🎵", "pattern": "dots", "span": ""}, {"day": 11, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Supe que te quería cuando ya no podía pasar ni un rato sin verte, sin hablar contigo y sin pensar en ti.", "sticker": "❤️", "pattern": "stripes", "span": ""}, {"day": 12, "type": "audio", "title": "Una nota de voz para ti", "audio": "media/dia12.mp3", "note": "Dale al play, Pecas. Te lo tenía que decir de viva voz.", "sticker": "🎙️", "pattern": "stripes", "span": ""}, {"day": 13, "type": "polaroid", "title": "La primera vez que nos vimos", "subtitle": "13 de Diciembre", "photo": "media/dia13.jpg", "caption": "Quién nos iba a decir esa noche todo lo que vendría después.", "sticker": "📸", "pattern": "red", "span": ""}, {"day": 14, "type": "scratch", "title": "Vale de Cena", "subtitle": "Rasca para descubrir", "prize": "🍽️ Cena especial (hecha por mí o donde elijas)", "note": "Tú mandas el día y el sitio.", "sticker": "🥂", "pattern": "stripes", "span": ""}, {"day": 15, "type": "puzzle", "title": "Chiclana de la Frontera", "photo": "media/dia15.jpg", "secret": "Qué atardecer y qué viaje tan bonito en Chiclana. Por mil escapadas más juntos.", "sticker": "🌴", "pattern": "pink", "span": ""}, {"day": 16, "type": "vinyl", "title": "A mi lao", "artist": "Walls", "url": "https://open.spotify.com/search/A%20mi%20lao%20Walls", "note": "Porque contigo todo es mucho más fácil.", "sticker": "🎸", "pattern": "pink", "span": ""}, {"day": 17, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Me hace muchísima gracia cuando te pregunto o te digo algo y respondes «¿eh?, ¿ah?» tontamente.", "sticker": "😂", "pattern": "pink", "span": ""}, {"day": 18, "type": "polaroid", "title": "Un día cualquiera", "subtitle": "18 de Diciembre", "photo": "media/dia18.jpg", "caption": "Nuestros momentos cotidianos de mascarillas en el sofá son los que más me gustan.", "sticker": "🍉", "pattern": "pink", "span": ""}, {"day": 19, "type": "scratch", "title": "Vale Comodín", "subtitle": "Rasca para descubrir", "prize": "✨ Comodín: Sesión de Skin Care o Cita de Deporte", "note": "Tú eliges si toca cuidarse en casa o entrenar juntos.", "sticker": "🧴", "pattern": "red", "span": ""}, {"day": 20, "type": "vinyl", "title": "Quién diría", "artist": "DePol", "url": "https://open.spotify.com/search/Quien%20diria%20DePol", "note": "Para escucharla cuando me eches de menos.", "sticker": "🎶", "pattern": "pink", "span": ""}, {"day": 21, "type": "puzzle", "title": "Último puzle", "photo": "media/dia21.jpg", "secret": "Mi foto favorita de cerca. Te quiero muchísimo, Pecas.", "sticker": "😜", "pattern": "pink", "span": ""}, {"day": 22, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Me das la seguridad que a mí me falta para creer en el futuro.", "sticker": "🕊️", "pattern": "stripes", "span": ""}, {"day": 23, "type": "scratch", "title": "Vale de Merienda", "subtitle": "Rasca para descubrir", "prize": "🥐 Cita de merienda especial", "note": "Donde más te apetezca, invito yo.", "sticker": "☕", "pattern": "dots", "span": ""}, {"day": 24, "type": "final", "title": "Feliz Nochebuena, Pecas", "text": "Si me dicen hace un tiempo que la alumna de mi madre acabaría siendo mi casa, mi calma y la persona con la que quiero construirlo todo, no me lo creo. Gracias por tu fuerza, por tus «¿eh?, ¿ah?» y por darme la seguridad de mirar al futuro sin miedo. Esto solo es el primer capítulo de los 12 que nos esperan este año. Te quiero infinito. — Rulitos.", "riddle": "Antes de terminar el día, hay algo real esperándote. No está en un cajón ni debajo de la almohada… busca en el sitio que siempre nos acompaña cuando nos vamos de viaje y que ya conoce Grecia mejor que nadie. ¡Abre la cremallera!", "sticker": "🎁", "pattern": "gold", "span": "col-span-2 row-span-2"}];
 
@@ -266,11 +360,9 @@
       { name: "Noviembre", sub: "Nuestro Wrapped", active: false, monthIdx: 10, year: 2027, emoji: "🎁" }
     ];
 
-    // State in localStorage
     const state = JSON.parse(localStorage.getItem("nuestro_ano_state") || '{"opened":[],"likes":[]}');
     function saveState() { localStorage.setItem("nuestro_ano_state", JSON.stringify(state)); }
 
-    // Web Audio subtle chime
     function playChime(freq = 523.25) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -286,7 +378,7 @@
 
     function launchConfetti() {
       const colors = ["#D4AF37", "#B81D38", "#FBE4E8", "#FFFFFF"];
-      for (let i = 0; i < 32; i++) {
+      for (let i = 0; i < 36; i++) {
         const el = document.createElement("div");
         el.className = "confetti-piece";
         el.style.left = Math.random() * 100 + "vw";
@@ -298,43 +390,67 @@
       }
     }
 
-    // PIN logic
     function pressPin(d) {
       if (enteredPin.length >= 4) return;
       playChime(440 + Number(d) * 20);
       enteredPin += d;
-      updatePinDots();
+      updatePinDots(true);
       if (enteredPin.length === 4) {
         if (enteredPin === PIN_CODE) {
-          setTimeout(() => showScreen("screen-envelope"), 200);
+          setTimeout(() => showScreen("screen-envelope"), 260);
         } else {
+          const dotsWrap = document.getElementById("pin-dots");
+          dotsWrap.classList.remove("anim-shake");
+          void dotsWrap.offsetWidth;
+          dotsWrap.classList.add("anim-shake");
           document.getElementById("pin-error").style.opacity = "1";
           setTimeout(() => {
             enteredPin = "";
-            updatePinDots();
+            updatePinDots(false);
             document.getElementById("pin-error").style.opacity = "0";
-          }, 800);
+          }, 750);
         }
       }
     }
-    function delPin() { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
-    function updatePinDots() {
+    function delPin() { enteredPin = enteredPin.slice(0, -1); updatePinDots(false); }
+    function updatePinDots(popLast) {
       const dots = document.getElementById("pin-dots").children;
       for (let i = 0; i < 4; i++) {
-        dots[i].style.backgroundColor = i < enteredPin.length ? "#5A1021" : "transparent";
+        const filled = i < enteredPin.length;
+        dots[i].style.backgroundColor = filled ? "#5A1021" : "transparent";
+        if (popLast && i === enteredPin.length - 1) {
+          dots[i].classList.remove("anim-dot-pop");
+          void dots[i].offsetWidth;
+          dots[i].classList.add("anim-dot-pop");
+        }
       }
     }
 
     function openEnvelope() {
+      if (envelopeOpening) return;
+      envelopeOpening = true;
       playChime(659.25);
+      document.getElementById("envelope-box").classList.add("envelope-open");
       launchConfetti();
-      showScreen("screen-hub");
+      setTimeout(() => {
+        showScreen("screen-hub");
+        envelopeOpening = false;
+        document.getElementById("envelope-box").classList.remove("envelope-open");
+      }, 650);
     }
 
     function showScreen(id) {
       ["screen-pin", "screen-envelope", "screen-hub", "screen-december"].forEach(s => {
-        document.getElementById(s).classList.toggle("hidden", s !== id);
+        const el = document.getElementById(s);
+        if (s === id) {
+          el.classList.remove("hidden", "anim-screen");
+          void el.offsetWidth;
+          el.classList.add("anim-screen");
+        } else {
+          el.classList.add("hidden");
+        }
       });
+      window.scrollTo({ top: 0, behavior: "instant" });
       if (id === "screen-hub") renderHub();
       if (id === "screen-december") { renderDecember(); startSnow(); }
     }
@@ -362,9 +478,10 @@
     function renderHub() {
       const grid = document.getElementById("months-grid");
       const now = new Date();
-      grid.innerHTML = MONTHS.map(m => {
+      grid.innerHTML = MONTHS.map((m, idx) => {
+        const delay = (idx * 35) + "ms";
         if (m.active) {
-          return `<div onclick="showScreen('screen-december')" class="col-span-2 p-5 rounded-3xl bg-[#5A1021] text-[#FAF6F0] shadow-lg cursor-pointer flex items-center justify-between border border-[#D4AF37]/50 active:scale-[0.98] transition">
+          return `<div onclick="showScreen('screen-december')" style="animation-delay:${delay}" class="anim-card col-span-2 p-5 rounded-3xl bg-[#5A1021] text-[#FAF6F0] shadow-lg cursor-pointer flex items-center justify-between border border-[#D4AF37]/50 active:scale-[0.97] transition-transform duration-150">
             <div>
               <span class="text-[10px] uppercase tracking-widest text-[#E6C98F] font-semibold">Disponible ahora</span>
               <h3 class="font-serif-editorial text-3xl font-semibold mt-0.5">${m.name}</h3>
@@ -375,7 +492,7 @@
         }
         const target = new Date(m.year, m.monthIdx, 1);
         const daysLeft = Math.max(1, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
-        return `<div class="p-4 rounded-2xl bg-white/80 border border-[#E7DFD5] opacity-75 flex flex-col justify-between">
+        return `<div style="animation-delay:${delay}" class="anim-card p-4 rounded-2xl bg-white/80 border border-[#E7DFD5] opacity-75 flex flex-col justify-between">
           <div class="flex justify-between items-start">
             <span class="text-xl">${m.emoji}</span>
             <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F3ECE2] text-[#6B5E53]">🔒 ${daysLeft}d</span>
@@ -391,7 +508,6 @@
     function isDayUnlocked(day) {
       if (adminUnlock) return true;
       const now = new Date();
-      // Unlocked if December and today >= day, or if year > 2026
       if (now.getFullYear() > 2026) return true;
       if (now.getMonth() === 11 && now.getDate() >= day) return true;
       return false;
@@ -400,14 +516,14 @@
     function renderDecember() {
       document.getElementById("album-count").textContent = state.opened.length;
       const grid = document.getElementById("bento-grid");
-      // Order like a charming advent calendar
       const order = [1, 9, 17, 5, 12, 21, 3, 24, 14, 7, 19, 2, 10, 16, 22, 6, 13, 4, 20, 8, 11, 15, 18, 23];
-      grid.innerHTML = order.map(dayNum => {
+      grid.innerHTML = order.map((dayNum, idx) => {
         const d = DOORS.find(x => x.day === dayNum);
         const unlocked = isDayUnlocked(d.day);
         const opened = state.opened.includes(d.day);
         const is24 = d.day === 24;
-        return `<button onclick="clickDoor(${d.day})" class="relative rounded-2xl p-2 flex flex-col items-center justify-between shadow-md border border-white/30 active:scale-95 transition overflow-hidden pat-${d.pattern} ${d.span} ${!unlocked ? 'opacity-80' : ''}">
+        const delay = (idx * 22) + "ms";
+        return `<button onclick="clickDoor(${d.day})" style="animation-delay:${delay}" class="anim-card relative rounded-2xl p-2 flex flex-col items-center justify-between shadow-md border border-white/30 active:scale-90 transition-transform duration-150 overflow-hidden pat-${d.pattern} ${d.span} ${!unlocked ? 'opacity-80' : ''}">
           <span class="self-start text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/85 text-[#5A1021] ${is24 ? 'text-lg px-2.5 py-1' : ''}">${d.day}</span>
           <span class="${is24 ? 'text-4xl' : 'text-2xl'}">${opened ? d.sticker : (unlocked ? '🎁' : '🔒')}</span>
           ${is24 ? '<span class="text-[10px] font-bold uppercase tracking-widest bg-[#5A1021] text-[#F3D999] px-2.5 py-0.5 rounded-full">Nochebuena</span>' : ''}
@@ -426,11 +542,16 @@
         openDoorContent(day);
       } else {
         document.getElementById("ribbon-day-label").textContent = `Día ${day} de Diciembre`;
+        const handle = document.getElementById("ribbon-handle");
+        handle.classList.remove("ribbon-pulling");
         document.getElementById("ribbon-modal").classList.remove("hidden");
       }
     }
     function closeRibbon() { document.getElementById("ribbon-modal").classList.add("hidden"); }
     function pullRibbon() {
+      const handle = document.getElementById("ribbon-handle");
+      if (handle.classList.contains("ribbon-pulling")) return;
+      handle.classList.add("ribbon-pulling");
       playChime(784);
       launchConfetti();
       if (!state.opened.includes(currentDay)) {
@@ -438,8 +559,10 @@
         saveState();
         renderDecember();
       }
-      closeRibbon();
-      openDoorContent(currentDay);
+      setTimeout(() => {
+        closeRibbon();
+        openDoorContent(currentDay);
+      }, 420);
     }
 
     function openDoorContent(day) {
@@ -459,8 +582,8 @@
         html = `<div class="text-center py-2">
           <h3 class="font-serif-editorial text-2xl font-bold text-[#5A1021] mb-1">${d.title}</h3>
           <p class="text-xs text-[#8C7A6B] mb-4">Toca la tarjeta dorada para rascar</p>
-          <div id="scratch-card" onclick="revealScratch(this)" class="relative p-6 rounded-2xl pat-gold shadow-lg cursor-pointer select-none min-h-[130px] flex flex-col items-center justify-center">
-            <div class="scratch-cover font-bold text-sm tracking-widest uppercase">✨ Toca para rascar ✨</div>
+          <div id="scratch-card" onclick="revealScratch(this)" class="relative p-6 rounded-2xl pat-gold shadow-lg cursor-pointer select-none min-h-[130px] flex flex-col items-center justify-center active:scale-95 transition-transform">
+            <div class="scratch-cover font-bold text-sm tracking-widest uppercase transition-all duration-300">✨ Toca para rascar ✨</div>
             <div class="scratch-prize hidden">
               <p class="text-base font-bold text-[#4A151B]">${d.prize}</p>
               <p class="text-xs text-[#5A1021] mt-2">${d.note}</p>
@@ -475,7 +598,7 @@
           <h3 class="font-serif-editorial text-2xl font-bold text-[#5A1021]">${d.title}</h3>
           <p class="text-xs font-semibold text-[#8C7A6B] mb-2">${d.artist}</p>
           <p class="text-xs text-[#574C43] mb-4">${d.note}</p>
-          <a href="${d.url}" target="_blank" class="inline-block px-5 py-2.5 rounded-full bg-[#1DB954] text-white text-xs font-bold shadow">Escuchar en Spotify ↗</a>
+          <a href="${d.url}" target="_blank" class="inline-block px-5 py-2.5 rounded-full bg-[#1DB954] text-white text-xs font-bold shadow active:scale-95 transition">Escuchar en Spotify ↗</a>
         </div>`;
       } else if (d.type === "note") {
         html = `<div class="bg-[#FFF9F0] p-5 rounded-2xl border border-[#D4AF37]/40 shadow-inner text-center">
@@ -517,17 +640,25 @@
       }
 
       document.getElementById("modal-body").innerHTML = html;
-      document.getElementById("door-modal").classList.remove("hidden");
+      const modal = document.getElementById("door-modal");
+      const card = document.getElementById("door-modal-card");
+      modal.classList.remove("hidden");
+      card.classList.remove("anim-modal");
+      void card.offsetWidth;
+      card.classList.add("anim-modal");
       if (d.type === "puzzle") initPuzzle(d.photo);
     }
 
     function revealScratch(el) {
-      el.querySelector(".scratch-cover").classList.add("hidden");
-      el.querySelector(".scratch-prize").classList.remove("hidden");
+      const cover = el.querySelector(".scratch-cover");
+      const prize = el.querySelector(".scratch-prize");
+      if (cover.classList.contains("hidden")) return;
+      cover.classList.add("hidden");
+      prize.classList.remove("hidden");
+      prize.classList.add("scratch-prize-reveal");
       playChime(880); launchConfetti();
     }
 
-    // Simple 3x3 swap puzzle
     let puzOrder = [], puzSelected = null;
     function initPuzzle(photoUrl) {
       puzOrder = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5);
@@ -538,10 +669,12 @@
       const board = document.getElementById("puzzle-board");
       board.innerHTML = puzOrder.map((tileIdx, pos) => {
         const r = Math.floor(tileIdx / 3), c = tileIdx % 3;
-        return `<div onclick="tapTile(${pos}, '${photoUrl}')" style="background-image:url('${photoUrl}'); background-size:300% 300%; background-position:${c*50}% ${r*50}%;" class="w-full h-full cursor-pointer ${puzSelected === pos ? 'ring-2 ring-[#D4AF37] scale-95' : ''} transition"></div>`;
+        return `<div onclick="tapTile(${pos}, '${photoUrl}')" style="background-image:url('${photoUrl}'); background-size:300% 300%; background-position:${c*50}% ${r*50}%;" class="w-full h-full cursor-pointer ${puzSelected === pos ? 'ring-2 ring-[#D4AF37] scale-95' : ''} transition-transform duration-150"></div>`;
       }).join("");
       if (puzOrder.every((v, i) => v === i)) {
-        document.getElementById("puzzle-secret").classList.remove("hidden");
+        const secret = document.getElementById("puzzle-secret");
+        secret.classList.remove("hidden");
+        secret.classList.add("scratch-prize-reveal");
         launchConfetti();
       }
     }
