@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nuestro Año · 365</title>
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=4" />
   <meta name="theme-color" content="#5A1021" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="365" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
+  <link rel="icon" type="image/png" href="icon-192.png?v=4" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,52 +41,36 @@
       0% { opacity: 0; transform: translateY(14px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    .anim-screen {
-      animation: screenFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .anim-screen { animation: screenFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    @keyframes modalBackdropIn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    .anim-backdrop {
-      animation: modalBackdropIn 0.25s ease-out both;
-    }
+    @keyframes modalBackdropIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    .anim-backdrop { animation: modalBackdropIn 0.25s ease-out both; }
 
     @keyframes modalPopIn {
       0% { opacity: 0; transform: scale(0.88) translateY(20px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .anim-modal {
-      animation: modalPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
+    .anim-modal { animation: modalPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
     @keyframes cardRise {
       0% { opacity: 0; transform: translateY(16px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .anim-card {
-      opacity: 0;
-      animation: cardRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .anim-card { opacity: 0; animation: cardRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
       40%, 80% { transform: translateX(8px); }
     }
-    .anim-shake {
-      animation: shakeX 0.38s ease-in-out;
-    }
+    .anim-shake { animation: shakeX 0.38s ease-in-out; }
 
     @keyframes dotPop {
       0% { transform: scale(1); }
       50% { transform: scale(1.35); }
       100% { transform: scale(1); }
     }
-    .anim-dot-pop {
-      animation: dotPop 0.22s ease-out;
-    }
+    .anim-dot-pop { animation: dotPop 0.22s ease-out; }
 
     /* 3D Envelope opening */
     .envelope-wrap { perspective: 900px; }
@@ -95,16 +79,9 @@
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       backface-visibility: hidden;
     }
-    .envelope-open .envelope-flap {
-      transform: rotateX(175deg);
-    }
-    .envelope-seal {
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .envelope-open .envelope-seal {
-      transform: scale(1.35);
-      opacity: 0;
-    }
+    .envelope-open .envelope-flap { transform: rotateX(175deg); }
+    .envelope-seal { transition: transform 0.35s ease, opacity 0.35s ease; }
+    .envelope-open .envelope-seal { transform: scale(1.35); opacity: 0; }
 
     /* Ribbon pull animation */
     .ribbon-pulling {
@@ -120,44 +97,44 @@
       100% { background-position: 0% 50%; }
     }
     .pat-gold {
-      background: linear-gradient(135deg, #F3D999 0%, #D4AF37 35%, #FFF2C2 50%, #D4AF37 65%, #B88A28 100%);
+      background: linear-gradient(135deg, #F5DFA6 0%, #D9B252 35%, #FFF4CC 50%, #D9B252 65%, #BA8D2C 100%);
       background-size: 200% 200%;
       animation: goldShimmer 4s ease-in-out infinite;
-      color: #4A151B;
+      color: #5A1021;
     }
 
-    /* Gift-wrap patterns for December Bento */
-    .pat-pink { background-color: #FBE4E8; color: #8A152C; }
-    .pat-red { background-color: #C81E3A; color: #FFF5F7; }
+    /* Gift-wrap patterns for December Bento (Hasta el 24 style) */
+    .pat-pink { background-color: #FADCE2; color: #9E1932; }
+    .pat-red { background-color: #C41A38; color: #FFF5F7; }
     .pat-stripes {
-      background: repeating-linear-gradient(90deg, #FBE4E8 0px, #FBE4E8 8px, #D93855 8px, #D93855 16px);
-      color: #5A1021;
+      background: repeating-linear-gradient(90deg, #FADCE2 0px, #FADCE2 9px, #D63352 9px, #D63352 18px);
+      color: #7D1126;
     }
     .pat-dots {
-      background-color: #C81E3A;
-      background-image: radial-gradient(#FBE4E8 2px, transparent 2px);
-      background-size: 12px 12px;
-      color: #5A1021;
+      background-color: #C41A38;
+      background-image: radial-gradient(#FADCE2 2.2px, transparent 2.2px);
+      background-size: 11px 11px;
+      color: #FFF5F7;
     }
     .pat-vichy {
-      background-color: #FBE4E8;
+      background-color: #FADCE2;
       background-image:
-        linear-gradient(90deg, rgba(200,30,58,0.22) 50%, transparent 50%),
-        linear-gradient(rgba(200,30,58,0.22) 50%, transparent 50%);
+        linear-gradient(90deg, rgba(196,26,56,0.22) 50%, transparent 50%),
+        linear-gradient(rgba(196,26,56,0.22) 50%, transparent 50%);
       background-size: 16px 16px;
-      color: #5A1021;
+      color: #7D1126;
     }
 
     /* Scalloped header */
     .scallop-bottom {
       position: relative;
-      background: #FFF1F3;
+      background: #FFF2F4;
     }
     .scallop-bottom::after {
       content: "";
       position: absolute;
       left: 0; right: 0; bottom: -10px; height: 12px;
-      background: radial-gradient(circle at 10px 0, #FFF1F3 10px, transparent 11px);
+      background: radial-gradient(circle at 10px 0, #FFF2F4 10px, transparent 11px);
       background-size: 20px 12px;
       z-index: 2;
     }
@@ -168,9 +145,7 @@
       pointer-events: none; z-index: 40; animation: fall linear infinite;
       will-change: transform;
     }
-    @keyframes fall {
-      to { transform: translateY(106vh) rotate(360deg); }
-    }
+    @keyframes fall { to { transform: translateY(106vh) rotate(360deg); } }
 
     /* Vinyl spin */
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -183,10 +158,7 @@
     }
     .flame { animation: flicker 1.5s ease-in-out infinite; transform-origin: bottom center; }
 
-    /* Scratch reveal */
-    .scratch-prize-reveal {
-      animation: modalPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
+    .scratch-prize-reveal { animation: modalPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
     /* Confetti */
     .confetti-piece {
@@ -205,7 +177,7 @@
   <!-- 1. PIN SCREEN -->
   <section id="screen-pin" class="anim-screen min-h-dvh flex flex-col items-center justify-center p-6 bg-[#FAF6F0]">
     <div class="w-full max-w-xs text-center">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#5A1021] text-[#D4AF37] flex items-center justify-center font-serif-editorial text-2xl font-bold shadow-lg border-2 border-[#D4AF37]/70">365</div>
+      <img src="icon-192.png?v=4" alt="365" class="w-20 h-20 mx-auto mb-4 rounded-2xl shadow-lg" />
       <h1 class="font-serif-editorial text-3xl font-semibold text-[#1C1917]">Nuestro Año</h1>
       <p class="text-xs uppercase tracking-[0.2em] text-[#8C7A6B] mt-1 mb-6">Introduce nuestra fecha</p>
       <div id="pin-dots" class="flex justify-center gap-3 mb-6">
@@ -260,22 +232,37 @@
     </main>
   </section>
 
-  <!-- 4. DECEMBER MODULE -->
-  <section id="screen-december" class="hidden min-h-dvh bg-[#A41630] text-[#FFF5F7] pb-24 relative">
+  <!-- 4. DECEMBER MODULE ("Hasta el 24" aesthetic) -->
+  <section id="screen-december" class="hidden min-h-dvh bg-[#B01631] text-[#FFF5F7] pb-24 relative">
     <div id="snow-container"></div>
-    <header class="scallop-bottom pt-6 pb-5 px-4 text-center text-[#8A152C]">
-      <div class="max-w-md mx-auto flex items-center justify-between mb-2">
-        <button onclick="showScreen('screen-hub')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FBE4E8] text-[#8A152C] active:scale-95 transition">← 12 Meses</button>
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#B81D38]">Capítulo 01</span>
-        <button onclick="openAlbum()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#8A152C] text-white active:scale-95 transition">Álbum (<span id="album-count">0</span>/24)</button>
+    <header class="scallop-bottom pt-5 pb-4 px-4 text-center text-[#9E1932]">
+      <div class="max-w-md mx-auto flex items-center justify-between mb-1">
+        <button onclick="showScreen('screen-hub')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#FADCE2] text-[#8A152C] active:scale-95 transition">← 12 Meses</button>
+        <span class="font-serif-editorial italic text-2xl font-bold text-[#B01631]">Hasta el 24</span>
+        <button onclick="openAlbum()" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#9E1932] text-white active:scale-95 transition">Álbum (<span id="album-count">0</span>/24)</button>
       </div>
-      <h2 class="font-serif-editorial text-3xl font-bold text-[#8A152C]">Hasta el 24</h2>
-      <p class="text-xs text-[#A41630]/80 mt-0.5">Para Gittel · De parte de Naim</p>
     </header>
 
     <main class="max-w-md mx-auto px-3 pt-6">
-      <div class="rounded-3xl border border-[#F3D999]/40 p-3 bg-[#8F1228]/60 shadow-inner">
-        <div id="bento-grid" class="grid grid-cols-4 gap-2.5 auto-rows-[88px]"></div>
+      <div class="relative rounded-3xl border border-[#FADCE2]/55 p-3.5 bg-[#9E142C]/80 shadow-xl">
+        <!-- Filigree corners -->
+        <span class="pointer-events-none absolute top-2 left-2.5 text-[#FADCE2]/70 text-xs">✦</span>
+        <span class="pointer-events-none absolute top-2 right-2.5 text-[#FADCE2]/70 text-xs">✦</span>
+        <span class="pointer-events-none absolute bottom-2 left-2.5 text-[#FADCE2]/70 text-xs">✦</span>
+        <span class="pointer-events-none absolute bottom-2 right-2.5 text-[#FADCE2]/70 text-xs">✦</span>
+
+        <!-- Dedication header inside frame -->
+        <div class="text-center pt-1 pb-4">
+          <svg class="w-7 h-7 mx-auto mb-1 text-[#FADCE2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 10c-2-4-7-4-7 0s5 3 7 0c2 3 7 4 7 0s-5-4-7 0z"/>
+            <path d="M12 10l-3 9M12 10l3 9"/>
+          </svg>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-[#FADCE2]/90">Para</p>
+          <h2 class="font-serif-editorial italic text-4xl font-semibold text-white leading-none my-0.5">Gittel</h2>
+          <p class="text-[9px] uppercase tracking-[0.22em] text-[#FADCE2]/85 mt-1">De parte de Naim</p>
+        </div>
+
+        <div id="bento-grid" class="grid grid-cols-4 gap-2.5 auto-rows-[86px]"></div>
       </div>
     </main>
   </section>
@@ -343,7 +330,21 @@
     let tapCount = 0, tapTimer = null;
     let envelopeOpening = false;
 
-    const DOORS = [{"day": 1, "type": "polaroid", "title": "Bienvenida a Nuestro Año", "subtitle": "1 de Diciembre", "photo": "media/dia1.jpg", "caption": "De alumna de mi madre a ser mi persona favorita. Aquí empieza el primero de nuestros 12 capítulos, Pecas.", "sticker": "✨", "pattern": "pink", "span": "col-span-2"}, {"day": 2, "type": "scratch", "title": "Vale por un Masaje", "subtitle": "Rasca para descubrir", "prize": "💆‍♀️ Masaje de 30 minutos sin quejas", "note": "Canjeable cuando tú quieras, Pecas.", "sticker": "💆‍♀️", "pattern": "red", "span": ""}, {"day": 3, "type": "vinyl", "title": "Cupido", "artist": "Arzur", "url": "https://open.spotify.com/search/Cupido%20Arzur", "note": "Para empezar diciembre con buen ritmo.", "sticker": "💿", "pattern": "pink", "span": ""}, {"day": 4, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Admiro muchísimo tu carácter y la fuerza que tienes para seguir adelante a pesar de todas las adversidades.", "sticker": "💌", "pattern": "vichy", "span": ""}, {"day": 5, "type": "polaroid", "title": "Nuestros días en Grecia", "subtitle": "5 de Diciembre", "photo": "media/dia5.jpg", "caption": "Vivir en Grecia contigo fue de las mejores etapas. Qué suerte coincidir en la vida.", "sticker": "🇬🇷", "pattern": "pink", "span": ""}, {"day": 6, "type": "candle", "title": "Mi deseo del día 6", "text": "Poder comprometernos y empezar a construir bienes y una vida juntos.", "note": "Un guiño a nuestro 06/01/2025.", "sticker": "🕯️", "pattern": "pink", "span": ""}, {"day": 7, "type": "puzzle", "title": "Monta el recuerdo", "photo": "media/dia7.jpg", "secret": "¡Lo conseguiste! Contigo hasta un paseo normal se convierte en mi plan favorito.", "sticker": "🧩", "pattern": "dots", "span": ""}, {"day": 8, "type": "scratch", "title": "Vale de Peli", "subtitle": "Rasca para descubrir", "prize": "🎬 Noche de peli (tú eliges todo)", "note": "Sin rechistar, con mantita y algo rico.", "sticker": "🍿", "pattern": "pink", "span": ""}, {"day": 9, "type": "polaroid", "title": "Sufriendo en el banco", "subtitle": "9 de Diciembre", "photo": "media/dia9.jpg", "caption": "Mi cara de sufrimiento máximo entrenando mientras tú te partes de risa sacando la foto (casi tanto como el día que nos persiguieron 20 perros).", "sticker": "🏋️", "pattern": "pink", "span": ""}, {"day": 10, "type": "vinyl", "title": "Pretextos", "artist": "Maluma & Cosculluela", "url": "https://open.spotify.com/search/Pretextos%20Maluma%20Cosculluela", "note": "Sube el volumen y dale al play.", "sticker": "🎵", "pattern": "dots", "span": ""}, {"day": 11, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Supe que te quería cuando ya no podía pasar ni un rato sin verte, sin hablar contigo y sin pensar en ti.", "sticker": "❤️", "pattern": "stripes", "span": ""}, {"day": 12, "type": "audio", "title": "Una nota de voz para ti", "audio": "media/dia12.mp3", "note": "Dale al play, Pecas. Te lo tenía que decir de viva voz.", "sticker": "🎙️", "pattern": "stripes", "span": ""}, {"day": 13, "type": "polaroid", "title": "La primera vez que nos vimos", "subtitle": "13 de Diciembre", "photo": "media/dia13.jpg", "caption": "Quién nos iba a decir esa noche todo lo que vendría después.", "sticker": "📸", "pattern": "red", "span": ""}, {"day": 14, "type": "scratch", "title": "Vale de Cena", "subtitle": "Rasca para descubrir", "prize": "🍽️ Cena especial (hecha por mí o donde elijas)", "note": "Tú mandas el día y el sitio.", "sticker": "🥂", "pattern": "stripes", "span": ""}, {"day": 15, "type": "puzzle", "title": "Chiclana de la Frontera", "photo": "media/dia15.jpg", "secret": "Qué atardecer y qué viaje tan bonito en Chiclana. Por mil escapadas más juntos.", "sticker": "🌴", "pattern": "pink", "span": ""}, {"day": 16, "type": "vinyl", "title": "A mi lao", "artist": "Walls", "url": "https://open.spotify.com/search/A%20mi%20lao%20Walls", "note": "Porque contigo todo es mucho más fácil.", "sticker": "🎸", "pattern": "pink", "span": ""}, {"day": 17, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Me hace muchísima gracia cuando te pregunto o te digo algo y respondes «¿eh?, ¿ah?» tontamente.", "sticker": "😂", "pattern": "pink", "span": ""}, {"day": 18, "type": "polaroid", "title": "Un día cualquiera", "subtitle": "18 de Diciembre", "photo": "media/dia18.jpg", "caption": "Nuestros momentos cotidianos de mascarillas en el sofá son los que más me gustan.", "sticker": "🍉", "pattern": "pink", "span": ""}, {"day": 19, "type": "scratch", "title": "Vale Comodín", "subtitle": "Rasca para descubrir", "prize": "✨ Comodín: Sesión de Skin Care o Cita de Deporte", "note": "Tú eliges si toca cuidarse en casa o entrenar juntos.", "sticker": "🧴", "pattern": "red", "span": ""}, {"day": 20, "type": "vinyl", "title": "Quién diría", "artist": "DePol", "url": "https://open.spotify.com/search/Quien%20diria%20DePol", "note": "Para escucharla cuando me eches de menos.", "sticker": "🎶", "pattern": "pink", "span": ""}, {"day": 21, "type": "puzzle", "title": "Último puzle", "photo": "media/dia21.jpg", "secret": "Mi foto favorita de cerca. Te quiero muchísimo, Pecas.", "sticker": "😜", "pattern": "pink", "span": ""}, {"day": 22, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Me das la seguridad que a mí me falta para creer en el futuro.", "sticker": "🕊️", "pattern": "stripes", "span": ""}, {"day": 23, "type": "scratch", "title": "Vale de Merienda", "subtitle": "Rasca para descubrir", "prize": "🥐 Cita de merienda especial", "note": "Donde más te apetezca, invito yo.", "sticker": "☕", "pattern": "dots", "span": ""}, {"day": 24, "type": "final", "title": "Feliz Nochebuena, Pecas", "text": "Si me dicen hace un tiempo que la alumna de mi madre acabaría siendo mi casa, mi calma y la persona con la que quiero construirlo todo, no me lo creo. Gracias por tu fuerza, por tus «¿eh?, ¿ah?» y por darme la seguridad de mirar al futuro sin miedo. Esto solo es el primer capítulo de los 12 que nos esperan este año. Te quiero infinito. — Rulitos.", "riddle": "Antes de terminar el día, hay algo real esperándote. No está en un cajón ni debajo de la almohada… busca en el sitio que siempre nos acompaña cuando nos vamos de viaje y que ya conoce Grecia mejor que nadie. ¡Abre la cremallera!", "sticker": "🎁", "pattern": "gold", "span": "col-span-2 row-span-2"}];
+    const DOORS = [{"day": 1, "type": "polaroid", "title": "Bienvenida a Nuestro Año", "subtitle": "1 de Diciembre", "photo": "media/dia1.jpg", "caption": "De alumna de mi madre a ser mi persona favorita. Aquí empieza el primero de nuestros 12 capítulos, Pecas.", "sticker": "✨", "icon": "bauble", "pattern": "pink", "span": "col-span-2"}, {"day": 2, "type": "scratch", "title": "Vale por un Masaje", "subtitle": "Rasca para descubrir", "prize": "💆‍♀️ Masaje de 30 minutos sin quejas", "note": "Canjeable cuando tú quieras, Pecas.", "sticker": "💆‍♀️", "icon": "tree", "pattern": "red", "span": ""}, {"day": 3, "type": "vinyl", "title": "Cupido", "artist": "Arzur", "url": "https://open.spotify.com/search/Cupido%20Arzur", "note": "Para empezar diciembre con buen ritmo.", "sticker": "💿", "icon": "bow", "pattern": "pink", "span": ""}, {"day": 4, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Admiro muchísimo tu carácter y la fuerza que tienes para seguir adelante a pesar de todas las adversidades.", "sticker": "💌", "icon": "gift", "pattern": "vichy", "span": ""}, {"day": 5, "type": "polaroid", "title": "Nuestros días en Grecia", "subtitle": "5 de Diciembre", "photo": "media/dia5.jpg", "caption": "Vivir en Grecia contigo fue de las mejores etapas. Qué suerte coincidir en la vida.", "sticker": "🇬🇷", "icon": "bell", "pattern": "pink", "span": ""}, {"day": 6, "type": "candle", "title": "Mi deseo del día 6", "text": "Poder comprometernos y empezar a construir bienes y una vida juntos.", "note": "Un guiño a nuestro 06/01/2025.", "sticker": "🕯️", "icon": "bauble", "pattern": "pink", "span": ""}, {"day": 7, "type": "puzzle", "title": "Monta el recuerdo", "photo": "media/dia7.jpg", "secret": "¡Lo conseguiste! Contigo hasta un paseo normal se convierte en mi plan favorito.", "sticker": "🧩", "icon": "star", "pattern": "dots", "span": ""}, {"day": 8, "type": "scratch", "title": "Vale de Peli", "subtitle": "Rasca para descubrir", "prize": "🎬 Noche de peli (tú eliges todo)", "note": "Sin rechistar, con mantita y algo rico.", "sticker": "🍿", "icon": "candy", "pattern": "pink", "span": ""}, {"day": 9, "type": "polaroid", "title": "Sufriendo en el banco", "subtitle": "9 de Diciembre", "photo": "media/dia9.jpg", "caption": "Mi cara de sufrimiento máximo entrenando mientras tú te partes de risa sacando la foto (casi tanto como el día que nos persiguieron 20 perros).", "sticker": "🏋️", "icon": "cup", "pattern": "pink", "span": ""}, {"day": 10, "type": "vinyl", "title": "Pretextos", "artist": "Maluma & Cosculluela", "url": "https://open.spotify.com/search/Pretextos%20Maluma%20Cosculluela", "note": "Sube el volumen y dale al play.", "sticker": "🎵", "icon": "heart", "pattern": "dots", "span": ""}, {"day": 11, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Supe que te quería cuando ya no podía pasar ni un rato sin verte, sin hablar contigo y sin pensar en ti.", "sticker": "❤️", "icon": "bow", "pattern": "stripes", "span": ""}, {"day": 12, "type": "audio", "title": "Una nota de voz para ti", "audio": "media/dia12.mp3", "note": "Dale al play, Pecas. Te lo tenía que decir de viva voz.", "sticker": "🎙️", "icon": "candle", "pattern": "stripes", "span": ""}, {"day": 13, "type": "polaroid", "title": "La primera vez que nos vimos", "subtitle": "13 de Diciembre", "photo": "media/dia13.jpg", "caption": "Quién nos iba a decir esa noche todo lo que vendría después.", "sticker": "📸", "icon": "gift", "pattern": "red", "span": ""}, {"day": 14, "type": "scratch", "title": "Vale de Cena", "subtitle": "Rasca para descubrir", "prize": "🍽️ Cena especial (hecha por mí o donde elijas)", "note": "Tú mandas el día y el sitio.", "sticker": "🥂", "icon": "star", "pattern": "stripes", "span": ""}, {"day": 15, "type": "puzzle", "title": "Chiclana de la Frontera", "photo": "media/dia15.jpg", "secret": "Qué atardecer y qué viaje tan bonito en Chiclana. Por mil escapadas más juntos.", "sticker": "🌴", "icon": "tree", "pattern": "pink", "span": ""}, {"day": 16, "type": "vinyl", "title": "A mi lao", "artist": "Walls", "url": "https://open.spotify.com/search/A%20mi%20lao%20Walls", "note": "Porque contigo todo es mucho más fácil.", "sticker": "🎸", "icon": "bell", "pattern": "pink", "span": ""}, {"day": 17, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Me hace muchísima gracia cuando te pregunto o te digo algo y respondes «¿eh?, ¿ah?» tontamente.", "sticker": "😂", "icon": "bauble", "pattern": "pink", "span": ""}, {"day": 18, "type": "polaroid", "title": "Un día cualquiera", "subtitle": "18 de Diciembre", "photo": "media/dia18.jpg", "caption": "Nuestros momentos cotidianos de mascarillas en el sofá son los que más me gustan.", "sticker": "🍉", "icon": "heart", "pattern": "pink", "span": ""}, {"day": 19, "type": "scratch", "title": "Vale Comodín", "subtitle": "Rasca para descubrir", "prize": "✨ Comodín: Sesión de Skin Care o Cita de Deporte", "note": "Tú eliges si toca cuidarse en casa o entrenar juntos.", "sticker": "🧴", "icon": "bow", "pattern": "red", "span": ""}, {"day": 20, "type": "vinyl", "title": "Quién diría", "artist": "DePol", "url": "https://open.spotify.com/search/Quien%20diria%20DePol", "note": "Para escucharla cuando me eches de menos.", "sticker": "🎶", "icon": "cup", "pattern": "pink", "span": ""}, {"day": 21, "type": "puzzle", "title": "Último puzle", "photo": "media/dia21.jpg", "secret": "Mi foto favorita de cerca. Te quiero muchísimo, Pecas.", "sticker": "😜", "icon": "candle", "pattern": "pink", "span": ""}, {"day": 22, "type": "note", "title": "Nunca te lo he dicho, pero...", "text": "Me das la seguridad que a mí me falta para creer en el futuro.", "sticker": "🕊️", "icon": "candy", "pattern": "stripes", "span": ""}, {"day": 23, "type": "scratch", "title": "Vale de Merienda", "subtitle": "Rasca para descubrir", "prize": "🥐 Cita de merienda especial", "note": "Donde más te apetezca, invito yo.", "sticker": "☕", "icon": "gift", "pattern": "dots", "span": ""}, {"day": 24, "type": "final", "title": "Feliz Nochebuena, Pecas", "text": "Si me dicen hace un tiempo que la alumna de mi madre acabaría siendo mi casa, mi calma y la persona con la que quiero construirlo todo, no me lo creo. Gracias por tu fuerza, por tus «¿eh?, ¿ah?» y por darme la seguridad de mirar al futuro sin miedo. Esto solo es el primer capítulo de los 12 que nos esperan este año. Te quiero infinito. — Rulitos.", "riddle": "Antes de terminar el día, hay algo real esperándote. No está en un cajón ni debajo de la almohada… busca en el sitio que siempre nos acompaña cuando nos vamos de viaje y que ya conoce Grecia mejor que nadie. ¡Abre la cremallera!", "sticker": "🎁", "icon": "gifts24", "pattern": "gold", "span": "col-span-2 row-span-2"}];
+
+    const SVG_ICONS = {
+      bauble: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><path d="M10 3h4v2h-4z"/><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 14h13M7 10.5c3 1.5 7 1.5 10 0M7 17.5c3-1.5 7-1.5 10 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`,
+      bow: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 10c-2.5-4.5-8-4-8 0s5.5 3.5 8 0c2.5 3.5 8 4 8 0s-5.5-4.5-8 0z"/><path d="M12 10l-3.5 10M12 10l3.5 10"/></svg>`,
+      tree: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><path d="M12 2l-5 7h3l-4 6h3l-4 5h14l-4-5h3l-4-6h3zM11 20h2v2h-2z"/></svg>`,
+      gift: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="16" height="12" rx="1.5"/><path d="M12 9v12M4 13h16M12 9c-1.5-3-5-3-5-1s3.5 1 5 1c1.5 0 5 1 5-1s-3.5-2-5 1z"/></svg>`,
+      bell: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 2h16l-2-2z"/><path d="M10 20a2 2 0 004 0"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><path d="M12 2l2.6 6.6L21 9.5l-5 4.4 1.6 6.6L12 17l-5.6 3.5L8 13.9 3 9.5l6.4-.9z"/></svg>`,
+      candy: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 7a4 4 0 00-8 0v13"/></svg>`,
+      cup: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4v-6zM16 11h2a2 2 0 010 4h-2"/><path d="M8 6c0-1 1-2 1-2M12 6c0-1 1-2 1-2" stroke-linecap="round"/></svg>`,
+      heart: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><path d="M12 21s-7.5-4.7-9.5-9A5.4 5.4 0 0112 6.5 5.4 5.4 0 0121.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>`,
+      candle: `<svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="10" width="6" height="11" rx="1"/><path d="M12 3c1.5 2 2 3.5 0 5-2-1.5-1.5-3 0-5z" fill="currentColor"/></svg>`,
+      gifts24: `<svg viewBox="0 0 48 48" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="20" width="20" height="20" rx="2"/><path d="M16 20v20M6 28h20"/><rect x="26" y="26" width="16" height="14" rx="2"/><path d="M34 26v14M26 32h16"/><path d="M16 20c-2-5-8-5-8-1s6 1 8 1c2 0 8 2 8-1s-6-4-8 1z"/></svg>`
+    };
 
     const MONTHS = [
       { name: "Diciembre", sub: "Calendario de Adviento", active: true, emoji: "🎄" },
@@ -523,10 +524,13 @@
         const opened = state.opened.includes(d.day);
         const is24 = d.day === 24;
         const delay = (idx * 22) + "ms";
-        return `<button onclick="clickDoor(${d.day})" style="animation-delay:${delay}" class="anim-card relative rounded-2xl p-2 flex flex-col items-center justify-between shadow-md border border-white/30 active:scale-90 transition-transform duration-150 overflow-hidden pat-${d.pattern} ${d.span} ${!unlocked ? 'opacity-80' : ''}">
-          <span class="self-start text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/85 text-[#5A1021] ${is24 ? 'text-lg px-2.5 py-1' : ''}">${d.day}</span>
-          <span class="${is24 ? 'text-4xl' : 'text-2xl'}">${opened ? d.sticker : (unlocked ? '🎁' : '🔒')}</span>
-          ${is24 ? '<span class="text-[10px] font-bold uppercase tracking-widest bg-[#5A1021] text-[#F3D999] px-2.5 py-0.5 rounded-full">Nochebuena</span>' : ''}
+        const svgHtml = SVG_ICONS[d.icon] || SVG_ICONS.gift;
+        return `<button onclick="clickDoor(${d.day})" style="animation-delay:${delay}" class="anim-card relative rounded-xl p-2 flex flex-col justify-between shadow-md border border-white/35 active:scale-90 transition-transform duration-150 overflow-hidden pat-${d.pattern} ${d.span} ${!unlocked ? 'opacity-90' : ''}">
+          <span class="self-start font-serif-editorial font-bold leading-none px-1.5 py-0.5 rounded-md bg-white/90 text-[#8A152C] shadow-sm ${is24 ? 'text-2xl px-2.5 py-1' : 'text-sm'}">${d.day}</span>
+          <div class="self-end mt-auto ${is24 ? 'opacity-95' : 'opacity-85'}">
+            ${opened ? `<span class="${is24 ? 'text-4xl' : 'text-2xl'}">${d.sticker}</span>` : svgHtml}
+          </div>
+          ${is24 ? '<span class="self-center text-[10px] font-serif-editorial italic tracking-wider bg-[#5A1021] text-[#F5DFA6] px-3 py-0.5 rounded-full shadow mt-1">Nochebuena</span>' : ''}
         </button>`;
       }).join("");
     }
